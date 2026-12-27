@@ -74,7 +74,7 @@ int main(int argc,char** argv){
     Database cams;
     if(argc==3){
         if(!loadPrimary(cams))return 4;
-        printf("OpenSpeedcam RU rows=%u dummies=0\n",unsigned(OSC_ROWS));
+        printf("OpenSpeedcam RU rows=%u dummies=0\n",unsigned(cams.rows.size()));
     }else{
         int err=cams.load(argv[2]);
         if(err)return err;

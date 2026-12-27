@@ -2,6 +2,10 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/Install.cmd
+!/docs/
+!/docs/hud.png
+!/docs/icons.png
 !/SDK-LICENSE.txt
 !/NBT-AAD-LICENSE.md
 !/src/

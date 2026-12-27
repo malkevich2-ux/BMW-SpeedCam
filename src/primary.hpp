@@ -1,22 +1,24 @@
 #pragma once
 #include "database.hpp"
+#ifndef SC_LOCAL_DB
 #include "primary_meta.hpp"
+#endif
 namespace speedcam {
-#ifndef PRIMARY_HOST
+#if !defined(PRIMARY_HOST) && !defined(SC_LOCAL_DB)
 asm(".pushsection .rodata\n.balign 4\n.global osc_data\nosc_data:\n.incbin \"primary.bin\"\n.global osc_end\nosc_end:\n.popsection\n");
 extern "C" const unsigned char osc_data[],osc_end[];
 #endif
-inline bool loadPrimaryData(Database& db,const unsigned char* data,size_t length){
-    if(!data || length!=OSC_ROWS*18u)return false;
+inline bool decodeRows(Database& db,const unsigned char* data,size_t length,unsigned count,unsigned expected){
+    if(!data || !count || count>250000 || length!=count*18u)return false;
     unsigned crc=~0u;
     for(size_t i=0;i<length;i++){
         crc^=data[i];
         for(int b=0;b<8;b++)crc=(crc>>1)^((crc&1)?0xedb88320u:0);
     }
-    if(~crc!=OSC_CRC)return false;
+    if(~crc!=expected)return false;
     std::vector<Camera> rows;
-    rows.reserve(OSC_ROWS);
-    for(unsigned i=0;i<OSC_ROWS;i++){
+    rows.reserve(count);
+    for(unsigned i=0;i<count;i++){
         auto p=data+18*i;
         int32_t lat,lon;
         int16_t h;
@@ -32,10 +34,26 @@ inline bool loadPrimaryData(Database& db,const unsigned char* data,size_t length
     db.rows.swap(rows);
     return true;
 }
+#ifdef SC_LOCAL_DB
+inline bool loadPrimary(Database& db){
+    File fp(fopen("cameras.bin","rb"),fclose);
+    unsigned header[3]={};
+    if(!fp || fread(header,1,12,fp.get())!=12 || memcmp(header,"SC01",4) ||
+       !header[1] || header[1]>250000)return false;
+    std::vector<unsigned char> data(header[1]*18u);
+    return fread(data.data(),1,data.size(),fp.get())==data.size() &&
+        fgetc(fp.get())==EOF && !ferror(fp.get()) &&
+        decodeRows(db,data.data(),data.size(),header[1],header[2]);
+}
+#else
+inline bool loadPrimaryData(Database& db,const unsigned char* data,size_t length){
+    return decodeRows(db,data,length,OSC_ROWS,OSC_CRC);
+}
 #ifndef PRIMARY_HOST
 inline bool loadPrimary(Database& db){
     return loadPrimaryData(db,osc_data,uintptr_t(osc_end)-uintptr_t(osc_data));
 }
+#endif
 #endif
 // Synthetic fixes, real records. Require the actual selector to choose each expected ID.
 inline bool primarySlides(const Database& db, Alert* slides){
