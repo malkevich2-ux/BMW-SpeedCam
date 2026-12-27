@@ -2,6 +2,7 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/TECHNICAL.md
 !/Install.cmd
 !/docs/
 !/docs/hud.png

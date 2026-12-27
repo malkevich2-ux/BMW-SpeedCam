@@ -16,7 +16,7 @@ payload['SHA256SUMS']=''.join(hashlib.sha256(payload[n]).hexdigest()+'  '+n+'\n'
 out=root/'BMW-SpeedCam-1.0.0-Windows.zip'
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
     for n in ('installer.py','openspeedcam.py','primary.py'):z.write(D/n,n)
-    for n in ('Install.cmd','README.md','SDK-LICENSE.txt','NBT-AAD-LICENSE.md','docs/icons.png','docs/hud.png'):
+    for n in ('Install.cmd','README.md','TECHNICAL.md','SDK-LICENSE.txt','NBT-AAD-LICENSE.md','docs/icons.png','docs/hud.png'):
         z.write(root/n,n)
     for n in ('nbt-toolchain/LICENSE','picolibc/COPYING.NEWLIB','picolibc/COPYING.picolibc'):
         z.write(license_dir/n,'licenses/'+n)
