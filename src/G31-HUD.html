@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SpeedCam G31</title>
+<style>body{font:16px system-ui;background:#0d1117;color:#eee;text-align:center;margin:8vh auto}canvas{display:block;margin:32px auto;background:black;outline:1px solid #303948;max-width:96vw}button{padding:12px 20px;border:0;border-radius:25px;font:inherit;cursor:pointer;background:#ffaf45;margin:5px}button+button{background:#253140;color:white}p{color:#bcc7d3}</style>
+<h2>SpeedCam · G31</h2><p>Стендовая проверка HUD · 277 × 160</p>
+<canvas width="277" height="160" id="screen"></canvas><output id="state">Два значка по 10 секунд</output><p><button id="start">Начать</button><button id="stop">Остановить</button><button id="zoom">Увеличить ×2</button></p>
+<script>
+const shapes=[[[[100, 24], [176, 24], [176, 32], [100, 32]], [[100, 32], [108, 32], [108, 76], [100, 76]], [[168, 32], [176, 32], [176, 76], [168, 76]], [[100, 76], [176, 76], [176, 84], [100, 84]], [[116, 24], [124, 12], [148, 12], [156, 24]], [[154, 36], [164, 36], [164, 42], [154, 42]], [[156, 54], [154, 62], [148, 58], [148, 54]], [[154, 62], [150, 68], [144, 62], [148, 58]], [[150, 68], [144, 72], [140, 66], [144, 62]], [[144, 72], [136, 74], [136, 66], [140, 66]], [[136, 74], [128, 72], [132, 66], [136, 66]], [[128, 72], [122, 68], [128, 62], [132, 66]], [[122, 68], [118, 62], [124, 58], [128, 62]], [[118, 62], [116, 54], [124, 54], [124, 58]], [[116, 54], [118, 46], [124, 50], [124, 54]], [[118, 46], [122, 40], [128, 46], [124, 50]], [[122, 40], [128, 36], [132, 42], [128, 46]], [[128, 36], [136, 34], [136, 42], [132, 42]], [[136, 34], [144, 36], [140, 42], [136, 42]], [[144, 36], [150, 40], [144, 46], [140, 42]], [[150, 40], [154, 46], [148, 50], [144, 46]], [[154, 46], [156, 54], [148, 54], [148, 50]]], [[[100, 20], [156, 20], [148, 28], [100, 28]], [[104, 28], [146, 28], [146, 52], [104, 52]], [[146, 36], [160, 30], [160, 50], [146, 44]], [[118, 52], [126, 52], [126, 78], [118, 78]], [[106, 78], [138, 78], [138, 86], [106, 86]], [[164, 26], [174, 18], [178, 24], [168, 32]], [[166, 36], [178, 36], [178, 42], [166, 42]], [[164, 52], [168, 46], [178, 54], [174, 60]]]], el=id=>document.getElementById(id), canvas=el('screen'), ctx=canvas.getContext('2d');
+let begin=0, frame=0, previous=-1;
+function clear(){cancelAnimationFrame(frame);ctx.clearRect(0,0,277,160);previous=-1;el('start').disabled=false;el('state').textContent='Экран очищен'}
+function tick(){
+ const t=performance.now()-begin;
+ if(t>=20000||document.hidden){clear();return}
+ const i=t<10000?0:1;
+ if(i!==previous){
+  ctx.clearRect(0,0,277,160);ctx.fillStyle='#ffad43';
+  for(const poly of shapes[i]){ctx.beginPath();for(const [x,y] of poly)ctx.lineTo(x,y);ctx.closePath();ctx.fill()}
+  ctx.fillStyle='white';ctx.font='34px Arial';ctx.textAlign='center';ctx.fillText('350 м',138.5,132);previous=i;
+ }
+ el('state').textContent=['Фотокамера','Камера на стойке'][i]+' · '+Math.ceil(((i+1)*10000-t)/1000)+' с';
+ frame=requestAnimationFrame(tick)
+}
+el('start').onclick=()=>{clear();el('start').disabled=true;begin=performance.now();tick()};
+el('stop').onclick=clear;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()});
+el('zoom').onclick=()=>{const z=canvas.style.width==='554px';canvas.style.width=z?'277px':'554px';el('zoom').textContent=z?'Увеличить ×2':'Масштаб 1:1'};
+</script></html>

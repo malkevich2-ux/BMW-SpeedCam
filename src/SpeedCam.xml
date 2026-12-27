@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pluginApps>
+  <pluginApp applicationType="VehicleInformation" applicationWeight="199" text="SpeedCam">
+    <entryButton id="17401" action="17402" />
+    <actions>
+      <hmiAction id="17402" target="17410" />
+      <hmiAction id="17403" target="17411" />
+      <hmiAction id="17404" target="17412" />
+      <raAction id="17420" />
+      <raAction id="17421" />
+      <raAction id="17422" />
+      <raAction id="17423" />
+      <raAction id="17424" />
+      <raAction id="17425" />
+      <raAction id="17426" />
+      <raAction id="17427" />
+      <raAction id="17428" />
+      <raAction id="17429" />
+    </actions>
+    <models>
+      <raDataModel id="17460" />
+      <raBoolModel id="17440" />
+      <raBoolModel id="17441" />
+      <raBoolModel id="17442" />
+      <raBoolModel id="17443" />
+      <raBoolModel id="17444" />
+      <raBoolModel id="17445" />
+      <raBoolModel id="17446" />
+      <raBoolModel id="17447" />
+      <raBoolModel id="17448" />
+      <raBoolModel id="17449" />
+    </models>
+    <events>
+      <focusEvent id="17461" target="17410" />
+    </events>
+    <hmiStates>
+      <hmiState id="17410" text="SpeedCam">
+        <components>
+          <checkbox id="17470" model="17440" action="17420" text="Включить SpeedCam" />
+          <checkbox id="17471" model="17441" action="17421" text="Показывать на HUD" />
+          <checkbox id="17472" model="17442" action="17422" text="Журнал превышений +18 км/ч" />
+          <button id="17480" action="17403" text="Типы камер" />
+          <button id="17481" action="17404" text="База камер" />
+          <label id="17482" text="SpeedCam OFF" model="17460">
+            <properties>
+              <property id="2" value="false" />
+            </properties>
+          </label>
+        </components>
+      </hmiState>
+      <hmiState id="17411" text="Типы камер" parentId="17410">
+        <components>
+          <checkbox id="17473" model="17443" action="17423" text="Скорость" />
+          <checkbox id="17474" model="17444" action="17424" text="Полоса движения" />
+          <checkbox id="17475" model="17445" action="17425" text="Стоп-линия" />
+          <checkbox id="17476" model="17446" action="17426" text="Светофор" />
+          <checkbox id="17477" model="17447" action="17427" text="Обгон и сплошная" />
+          <checkbox id="17478" model="17448" action="17428" text="Видеоконтроль" />
+          <checkbox id="17479" model="17449" action="17429" text="Мобильные камеры" />
+        </components>
+      </hmiState>
+      <hmiState id="17412" text="База камер" parentId="17410">
+        <components>
+          <label id="17483" text="OpenSpeedcam · Россия">
+            <properties>
+              <property id="2" value="false" />
+            </properties>
+          </label>
+          <label id="17484" text="21.12.2026">
+            <properties>
+              <property id="2" value="false" />
+            </properties>
+          </label>
+          <label id="17485" text="86 323 объекта без муляжей">
+            <properties>
+              <property id="2" value="false" />
+            </properties>
+          </label>
+          <label id="17486" text="90 231 запись с направлениями">
+            <properties>
+              <property id="2" value="false" />
+            </properties>
+          </label>
+        </components>
+      </hmiState>
+    </hmiStates>
+  </pluginApp>
+</pluginApps>

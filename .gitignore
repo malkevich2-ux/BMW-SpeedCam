@@ -1,0 +1,17 @@
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/SDK-LICENSE.txt
+!/NBT-AAD-LICENSE.md
+!/src/
+!/src/*.cpp
+!/src/*.hpp
+/src/primary_meta.hpp
+!/src/*.py
+!/src/G31-HUD.html
+!/src/hud_art.inc
+!/src/SpeedCam.xml
+!/src/SpeedCam.manifest
+!/src/config.ini
+!/src/daily.sh
